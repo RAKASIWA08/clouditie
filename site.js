@@ -22,6 +22,7 @@ function artwork(file, className, alt = "") {
 
 function thumbnail(item) {
   const image = artwork(item.image, "entry-media");
+  image.loading = "lazy";
   if (item.video) {
     image.addEventListener("error", () => {
       image.src = `assets/${item.image}`;
@@ -31,15 +32,57 @@ function thumbnail(item) {
   return image;
 }
 
-function entryLink(id) {
-  const item = catalog[id];
+function entryLink(item, id) {
   const anchor = make("a", "entry");
-  anchor.href = `#${id}`;
+  anchor.href = item.href ?? `#${id}`;
+  if (item.href) {
+    anchor.classList.add("entry-external");
+    anchor.target = "_blank";
+    anchor.rel = "noopener noreferrer";
+  }
+  if (item.artStyle === "cutout") anchor.classList.add("entry-cutout");
   if (item.image) anchor.append(thumbnail(item));
   const copy = make("span", "entry-copy");
   copy.append(make("span", "entry-label", item.label), make("span", "entry-title", item.title));
   anchor.append(copy);
   return anchor;
+}
+
+function entryGrid(entries, links, portraits) {
+  const grid = make("div", portraits ? "entry-grid entry-portraits" : "entry-grid");
+  grid.append(...entries.map((id) => entryLink(catalog[id], id)));
+  grid.append(...links.map((item) => entryLink(item)));
+  return grid;
+}
+
+function addCollectionSections(body, sections) {
+  const shortcuts = make("nav", "collection-shortcuts");
+  shortcuts.setAttribute("aria-label", "Collection sections");
+  body.append(shortcuts);
+  for (const section of sections) {
+    const block = make("section", "collection-section");
+    const heading = make("h3", "", section.title);
+    heading.tabIndex = -1;
+    block.append(heading, entryGrid(section.entries ?? [], section.links ?? [], section.portraits));
+    body.append(block);
+
+    const shortcut = make("button", "pill secondary", section.title);
+    shortcut.type = "button";
+    shortcut.addEventListener("click", () => {
+      heading.focus({ preventScroll: true });
+      block.scrollIntoView({ block: "start" });
+    });
+    shortcuts.append(shortcut);
+  }
+}
+
+function artFrame(item) {
+  const figure = make("figure", "detail-art");
+  const image = artwork(item.image, "", item.alt);
+  image.loading = "lazy";
+  figure.append(image);
+  if (item.caption) figure.append(make("figcaption", "", item.caption));
+  return figure;
 }
 
 function videoPlayer(item) {
@@ -75,7 +118,7 @@ function actionsFor(item) {
 
 function getRoute() {
   const id = location.hash.slice(1);
-  return Object.hasOwn(catalog, id) ? id : "";
+  return Object.hasOwn(catalog, id) && !catalog[id].href ? id : "";
 }
 
 function getTrail() {
@@ -97,26 +140,26 @@ function renderRoute() {
   const item = catalog[id];
   const banner = make("div", "dialog-banner");
   if (item.position) {
-    const cover = artwork(item.image);
+    const cover = artwork(item.image, "dialog-cover");
     cover.style.objectPosition = item.position;
     banner.append(cover);
   }
   const title = make("h2", "", item.title);
   title.id = "detail-title";
   title.tabIndex = -1;
-  banner.append(make("p", "eyebrow", item.label), title);
+  const label = make("p", "eyebrow dialog-label");
+  if (item.avatar) label.append(artwork(item.avatar, "channel-avatar", "Clouditie YouTube avatar"));
+  label.append(make("span", "", item.label));
+  banner.append(label, title);
 
   const body = make("div", "dialog-body");
   body.append(make("p", "dialog-description", item.description));
-  if (item.entries) {
-    const entries = make("div", "entry-grid");
-    entries.append(...item.entries.map(entryLink));
-    body.append(entries);
-  }
+  if (item.entries) body.append(entryGrid(item.entries, []));
+  if (item.sections) addCollectionSections(body, item.sections);
   if (item.gallery) {
-    const frame = make("div", "detail-art");
-    frame.append(artwork(item.image, "", item.alt));
-    body.append(frame);
+    const gallery = make("div", "detail-gallery");
+    gallery.append(artFrame(item), ...(item.variants ?? []).map(artFrame));
+    body.append(gallery);
   }
   if (item.video) body.append(videoPlayer(item));
   if (item.actions) body.append(actionsFor(item));
