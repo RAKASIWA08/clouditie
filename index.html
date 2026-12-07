@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#07101d">
+  <meta name="description" content="Meet Katoji Shikame, the creator behind Clouditie. Explore indie horror playthroughs, Katoji & Nira’s World, and interactive stories on ISEKAI ZERO.">
+  <link rel="icon" href="assets/katoji-avatar.webp">
+  <link rel="preload" href="assets/hero.webp" as="image">
+  <link rel="stylesheet" href="style.css">
+  <script src="catalog.js" defer></script>
+  <script src="site.js" defer></script>
+  <title>Clouditie · Katoji Shikame</title>
+</head>
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="topbar">
+    <div class="shell topbar-inner">
+      <a class="brand" href="#top" aria-label="Clouditie home"><span class="brand-symbol" aria-hidden="true">✦</span>Clouditie<span class="brand-dot">.</span></a>
+      <nav aria-label="Main navigation">
+        <a href="#explore">Explore</a>
+        <a href="#about">About</a>
+      </nav>
+      <a class="channel pill" href="https://www.youtube.com/@Clouditie" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">▷</span> YouTube</a>
+    </div>
+  </header>
+
+  <main id="main" class="shell">
+    <section class="hero" aria-labelledby="hero-title">
+      <img class="hero-art" src="assets/hero.webp" alt="" fetchpriority="high" width="1672" height="941">
+      <div class="hero-scrim"></div>
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="signal" aria-hidden="true"></span> Gaming · Illustration · Interactive fiction</p>
+        <h1 id="hero-title">CLOUDITIE<span>.</span></h1>
+        <p class="hero-name">I’m Katoji Shikame.</p>
+        <p class="hero-description">I play indie horror, make illustrated stories with Nira, and build worlds you can step into.</p>
+        <div class="hero-actions">
+          <a class="primary pill" href="#explore">Explore my work</a>
+          <a class="secondary pill" href="#about">About me</a>
+        </div>
+      </div>
+      <span class="hero-credit">Katoji &amp; Nira</span>
+    </section>
+
+    <section class="explore" id="explore" aria-labelledby="explore-title">
+      <div class="section-heading">
+        <h2 id="explore-title">Explore my work<span>.</span></h2>
+        <p>Pick a collection to see what’s inside.</p>
+      </div>
+      <div class="category-grid">
+        <a class="category category-gaming" href="#gaming">
+          <img src="assets/horror.webp" alt="" width="1050" height="788">
+          <div class="card-body">
+            <span class="category-label"><i></i>YouTube</span>
+            <h3>Indie Horror Plays</h3>
+            <p>Foggy corridors, strange games, and a few bad decisions.</p>
+          </div>
+          <span class="card-indicator" aria-hidden="true">+</span>
+        </a>
+        <a class="category category-world" href="#world">
+          <img src="assets/lanterns.webp" alt="" width="1050" height="788">
+          <div class="card-body">
+            <span class="category-label"><i></i>Daily updates</span>
+            <h3>Katoji &amp; Nira’s World</h3>
+            <p>Illustrations, comics, and little adventures from our world.</p>
+          </div>
+          <span class="card-indicator" aria-hidden="true">+</span>
+        </a>
+        <a class="category category-stories" href="#stories">
+          <img src="assets/nira-cover.webp" alt="" width="637" height="850">
+          <div class="card-body">
+            <span class="category-label"><i></i>ISEKAI ZERO</span>
+            <h3>Interactive Stories</h3>
+            <p>Meet Nira and explore the worlds I write for players.</p>
+          </div>
+          <span class="card-indicator" aria-hidden="true">+</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="about" id="about" aria-labelledby="about-title">
+      <a class="profile-photo" href="#katoji" aria-label="View Katoji Shikame’s profile art">
+        <img src="assets/katoji-avatar.webp" alt="Anime portrait of Katoji Shikame in a black and cobalt hoodie" loading="lazy" width="800" height="800">
+        <span class="card-indicator" aria-hidden="true">+</span>
+      </a>
+      <div class="about-copy">
+        <p class="eyebrow">About the creator</p>
+        <h2 id="about-title">Katoji Shikame<span>.</span></h2>
+        <p>Hey, I’m Katoji. You’ll find me as <strong>Clouditie</strong> on YouTube, and some of you know me as <strong>Cloudy Tai</strong>. I have a soft spot for indie horror, especially the kind that gets under your skin before anything even happens.</p>
+        <p>Outside of gaming, I share Katoji &amp; Nira’s World through illustrated daily updates and comics. On ISEKAI ZERO I go by <strong>@rakasiwa</strong>, where I create interactive stories like <em>When Code Breathes: Nira</em>.</p>
+        <div class="about-links">
+          <a href="https://clouditie.itch.io/" target="_blank" rel="noopener noreferrer">itch.io</a>
+          <a href="https://www.isekaizero.ai/creator/6a5c719f2f832b5ac6768918" target="_blank" rel="noopener noreferrer">ISEKAI ZERO profile</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer shell">
+    <a class="brand" href="#top"><span class="brand-symbol" aria-hidden="true">✦</span>Clouditie<span class="brand-dot">.</span></a>
+    <a href="#top">Back to top</a>
+  </footer>
+
+  <dialog id="detail" aria-labelledby="detail-title">
+    <div class="dialog-bar">
+      <button id="detail-back" class="dialog-back pill" type="button" hidden>Back</button>
+      <button id="detail-close" class="dialog-close pill" type="button" aria-label="Close details" autofocus>×</button>
+    </div>
+    <div id="detail-content"></div>
+  </dialog>
+
+  <noscript><div class="noscript shell">Enable JavaScript to open collection cards. You can still use the creator links above.</div></noscript>
+</body>
+</html>
