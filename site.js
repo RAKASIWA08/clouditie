@@ -34,7 +34,7 @@ function thumbnail(item) {
 
 function entryLink(item, id) {
   const anchor = make("a", "entry");
-  anchor.href = item.href ?? `#${id}`;
+  anchor.href = item.page ?? item.href ?? `#${id}`;
   if (item.href) {
     anchor.classList.add("entry-external");
     anchor.target = "_blank";
