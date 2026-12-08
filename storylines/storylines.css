@@ -37,3 +37,24 @@
   .plot-mirror :is(div,section,article):has(.plot-panel) { padding-left: 0 !important; padding-right: 0 !important; }
   .plot-mirror :is(h2,h3,h4,p,span)[style] { max-width: 100%; }
 }
+
+/* Compact detail pages: retain full touch targets without oversized text. */
+.story-action-short { display: none; }
+.story-actions [hidden], .share-fallback[hidden] { display: none !important; }
+.share-fallback { margin-top: .5rem; }
+.share-fallback label { display: block; font-size: .875rem; color: var(--muted); }
+.share-fallback input { width: 100%; padding: .5rem; font: inherit; color: inherit; background: #0d1c2f; border: 1px solid var(--line); border-radius: 6px; }
+@media (max-width: 650px) {
+  .story-page .story-feature { gap: 18px; }
+  .story-page .feature-copy { font-size: .9375rem; line-height: 1.48; overflow-wrap: break-word; }
+  .story-page .feature-copy h1 { font-size: clamp(1.3125rem, 6vw, 1.625rem); line-height: 1.17; letter-spacing: -.028em; }
+  .story-page .feature-copy h2 { margin-top: 16px; font-size: 1.0625rem; }
+  .story-page .feature-copy p { margin-bottom: 8px; }
+  .story-page .feature-summary { font-size: 1em; }
+  .story-page .story-genre { font-size: .8125rem; }
+  .story-page .feature-copy .eyebrow { font-size: .6875rem; }
+  .story-page .feature-copy .story-actions { display: grid; grid-auto-columns: minmax(0, 1fr); grid-auto-flow: column; gap: 6px; padding-top: 7px; }
+  .story-page .feature-copy .story-actions .pill { min-width: 0; width: 100%; min-height: 44px; padding: 4px; font-size: .75rem; line-height: 1.2; white-space: normal; }
+  .story-action-long { display: none; }
+  .story-action-short { display: inline; }
+}
